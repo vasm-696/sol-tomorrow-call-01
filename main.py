@@ -17,8 +17,9 @@ Basis (Binance SOLUSDT, fetched 2026-12-10 ~10:02 CST):
 
 import os
 
-# The call, assembled from its parts so each piece stays readable.
-DIRECTION = "breaks below"
+# The call, kept as ordered fragments so each piece stays readable.
+# Joined with single spaces; the trailing period closes the sentence.
+ACTION = "breaks below"
 TARGET = "$58.50"
 DAY = "tomorrow (Dec 11)"
 CATALYST = (
@@ -26,7 +27,8 @@ CATALYST = (
     "and trigger stops underneath it"
 )
 
-CALL = f"SOL {DIRECTION} {TARGET} {DAY} as {CATALYST}."
+FRAGMENTS = ["SOL", ACTION, TARGET, DAY, "as", CATALYST]
+CALL = " ".join(FRAGMENTS) + "."
 
 
 def main() -> None:
